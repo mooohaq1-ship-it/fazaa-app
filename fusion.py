@@ -1,18 +1,25 @@
-for chunk in search_chunks:
-                            if chunk.web:
-                                st.markdown(f'<div class="source-box">📌 <a href="{chunk.web.uri}" target="_blank" style="color:#60a5fa; font-weight:bold; text-decoration:none;">{chunk.web.title}</a></div>', unsafe_allow_html=True)
-                except:
-                    pass
+import streamlit as st
+import google.generativeai as genai
+
+# إعداد الشاشة والواجهة الكشخة
+st.set_page_config(page_title="فزعة الأسطوري", page_icon="⚡", layout="centered")
+
+st.markdown("<h2 style='text-align: center; color: #1E88E5;'>--- فزعة الأسطوري جاهز ومستعد ---</h2>", unsafe_allow_html=True)
+
+# خانة السؤال
+user_query = st.text_input("وش في خاطرك؟ :", placeholder="اكتب سؤالك هنا بالكامل...")
+
+if st.button("إرسال السؤال لفزعة", type="primary"):
+    if user_query:
+        with st.spinner("جاري الفزعة الحين..."):
+            try:
+                # تشغيل ذكاء جيميناي الخارق مباشرة
+                model = genai.GenerativeModel("gemini-2.5-flash")
+                response = model.generate_content(user_query)
                 
-                # النطق الصوتي التلقائي باللهجة النجدية على الأيفون
-                audio_script = f"""
-                <script>
-                var msg = new SpeechSynthesisUtterance({repr(response.text)});
-                msg.lang = 'ar-SA';
-                window.speechSynthesis.speak(msg);
-                </script>
-                """
-                st.components.v1.html(audio_script, height=0)
-                
-        except Exception as e:
-            st.error(f"حصل خلاف بسيط: {e}")
+                st.markdown("### ⚡ رد فزعة:")
+                st.success(response.text)
+            except Exception as e:
+                st.error(f"حصل خلاف بسيط: {e}")
+    else:
+        st.warning("أبشر بسعدك بس اكتب لي سؤالك أول!")
